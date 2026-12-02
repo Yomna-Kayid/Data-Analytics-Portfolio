@@ -1,6 +1,6 @@
 -- ============================================================
--- FinPractice: قاعدة تدريب SQL (Fintech) — بيانات مولّدة عشوائياً بالكامل
--- شغّليه كاملاً في SSMS (New Query ثم Execute). إعادة تشغيله تعيد ضبط القاعدة.
+-- FinPractice: Synthetic Fintech SQL practice database — completely randomly generated data
+-- Run the entire script in SSMS (New Query, then Execute). Re-running resets the database.
 -- ============================================================
 USE master;
 GO
