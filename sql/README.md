@@ -6,8 +6,8 @@ T-SQL (SQL Server) practice, written the way a BI Developer would answer a stake
 
 | Folder | Dataset | Focus | Status |
 |--------|---------|-------|--------|
-| [`chinook/`](chinook/) | Chinook sample database, framed as a payments platform | Core T-SQL, from basic SELECT to window functions | In progress |
-| [`finpractice/`](finpractice/) | FinPractice: a synthetic fintech database (customers, accounts, transactions, loans, merchants, branches) | Fintech-style tickets: aggregation, joins, CTEs, window functions | In progress |
+| [`chinook/`](chinook/) | Chinook sample database, framed as a payments platform | Core T-SQL, from basic SELECT to window functions | Day 1 done |
+| [`finpractice/`](finpractice/) | FinPractice: a synthetic fintech database (customers, accounts, transactions, loans, merchants, branches) | Fintech-style tickets: filtering, aggregation, NULL handling, joins (later: CTEs, window functions) | Days 1-5 done |
 
 ## Conventions
 
@@ -16,7 +16,7 @@ T-SQL (SQL Server) practice, written the way a BI Developer would answer a stake
 **File header:** every file starts with the day or title, the database, the topics covered and the assumptions.
 
 **Each question contains:**
-1. The ticket ID, the requester and the business question
+1. The ticket ID (for example `Q05-03`), the requester and the business question
 2. The solution
 3. An expected result or row count where it is useful
 4. A short note on assumptions or interpretation of the result
