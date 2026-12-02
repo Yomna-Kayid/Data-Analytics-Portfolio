@@ -3,12 +3,8 @@ Day 1 — Setup + Basic SELECT
 Database : Chinook (v1.4.5, SQL Server script)
 Topics   : USE / database context, SELECT ... FROM, column aliases, DISTINCT,
            computed columns, string concatenation
-Rules    : Not yet allowed: WHERE, ORDER BY, TOP, GROUP BY / aggregates, JOINs, subqueries.
-           Habits: explicit column lists (SELECT * only on tiny lookup tables),
-           explicit alias on every computed column, use 60000.0 (not 60000) to convert
-           milliseconds to minutes, always verify the result answers the question.
-           Save note: Day 7 is a review of Days 1–6 — keep clean, commented versions
-           of your solutions.
+Rules    : Day 1 only — no WHERE, ORDER BY, TOP, GROUP BY / aggregates, JOINs,
+           or subqueries (ORDER BY appears below for readability only).
 Assumptions: VAT rate assumed 14% flat; all amounts are in the invoice currency.
 ============================================================
 Schema reference
@@ -31,7 +27,6 @@ Invoice    (InvoiceId, CustomerId, InvoiceDate, BillingAddress, BillingCity,
 -- Q01-01 (Requester: Data Engineer)
 -- Switch to the Chinook database, then return every row and column of Genre,
 -- MediaType and Playlist (three separate statements).
--- Note the row count SSMS shows for each result.
 -- My solution:
 USE Chinook;
 GO
@@ -47,8 +42,6 @@ FROM MediaType;
 SELECT *
 FROM Playlist;
 -- Expected: 18 rows
-
--- Row counts: Genre = 25, MediaType = 5, Playlist = 18.
 
 -- Q01-02 (Requester: Onboarding Buddy)
 -- (a) Return all columns of Employee.
@@ -117,6 +110,7 @@ FROM Track;
 -- Hint: Total is NUMERIC(10,2) — check the data type of your result.
 -- Note: TotalInclVat is derived from the already-rounded VatAmount so that
 -- Total + VatAmount = TotalInclVat exactly (avoids a 1-cent discrepancy).
+-- VAT formula repeated; will refactor with a CTE after Day 9.
 -- My solution:
 SELECT InvoiceId,
        Total,
@@ -200,6 +194,13 @@ SELECT CustomerId,
        Company
 FROM Customer;
 
+-- Validation check: count customers with no Company (these get the trailing ' - ' in the CONCAT 
+SELECT COUNT(*) AS NullCompanyCount
+FROM Customer
+WHERE Company IS NULL;
+
+-- Expected: 49 customers with a NULL Company (10 have one, 59 in total)
+
 -- Explanation:
 -- The + operator returns NULL if any part of the expression is NULL.
 -- CONCAT() treats NULL as an empty string, so it returns the customer's name
@@ -240,16 +241,18 @@ FROM Customer;
 -- DISTINCT applies to the entire combination of selected columns,
 -- not to each column individually.
 -- To return unique countries, select only Country.
--- Adding Email increases the row count from 24 to 59
--- because customers in the same country and city may have different email addresses.
+-- Email is unique per customer, so adding it means DISTINCT cannot merge any rows:
+-- the result is one row per customer (59 rows), not one row per country.
 -- My solution:
 SELECT DISTINCT Country
 FROM Customer;
+-- Expected: 24 rows
 
 SELECT DISTINCT Country,
                 City,
                 Email
 FROM Customer;
+-- Expected: 59 rows
 
 -- Q01-14 (Requester: Hiring Manager — Interview)
 -- Why is SELECT * discouraged in production views and reports? Give at least three reasons.
