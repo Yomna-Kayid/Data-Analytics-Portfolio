@@ -7,11 +7,11 @@ T-SQL (SQL Server) practice, written the way a BI Developer would answer a stake
 | Folder | Dataset | Focus | Status |
 |--------|---------|-------|--------|
 | [`chinook/`](chinook/) | Chinook sample database, framed as a payments platform | Core T-SQL, from basic SELECT to window functions | In progress |
-| [`finpractice/`](finpractice/) | [Describe the dataset] | Finance-style questions | In progress |
+| [`finpractice/`](finpractice/) | FinPractice: a synthetic fintech database (customers, accounts, transactions, loans, merchants, branches) | Fintech-style tickets: aggregation, joins, CTEs, window functions | In progress |
 
 ## Conventions
 
-**File names:** `snake_case`. Daily practice uses `dayNN_topic.sql` (for example `day01_basic_select.sql`). Polished work gets a descriptive name without a day prefix (for example `budget_vs_actual_variance.sql`).
+**File names:** lowercase words separated by underscores. Daily practice uses `dayNN_topic.sql` (for example `day01_basic_select.sql`). Polished work gets a descriptive name without a day prefix (for example `budget_vs_actual_variance.sql`).
 
 **File header:** every file starts with the day or title, the database, the topics covered and the assumptions.
 
@@ -34,4 +34,4 @@ SQL Server (Developer or Express) and SSMS. Setup instructions are in each datas
 
 ## Data
 
-All data comes from public sample databases or is synthetic. No real customer or company data is used.
+Chinook is a public sample database. FinPractice is a synthetic training database built for practice. No real customer or company data is used.
