@@ -1,20 +1,20 @@
 /* ============================================================
-Day 2 — WHERE / ORDER BY / TOP / OFFSET-FETCH
-Database : Chinook (v1.4.5, SQL Server script)
-Topics   : WHERE, AND / OR / NOT, BETWEEN, IN (literal list), LIKE, IS NULL / IS NOT NULL,
-           ORDER BY, TOP, TOP WITH TIES, OFFSET ... FETCH
-Rules    : Day 2 only — no GROUP BY / aggregates, JOINs, or subqueries.
-           ORDER BY is mandatory with TOP and with OFFSET-FETCH; add a tie-breaker
-           column for deterministic order.
-============================================================
-Schema reference
-Customer (CustomerId, FirstName, LastName, Company, City, State, Country, Phone, Fax, Email)
-Invoice  (InvoiceId, CustomerId, InvoiceDate, BillingCity, BillingState, BillingCountry, Total)
-Track    (TrackId, Name, AlbumId, GenreId, Composer, Milliseconds, Bytes, UnitPrice)
-FP&A tables (used ONLY in Section FP&A — created by database/chinook_plus_fpa.sql)
-Budget   (Month, Department, Account, BudgetAmount)
-Actuals  (Month, Department, Account, ActualAmount)   -- ActualAmount is NULLABLE
-============================================================ */
+   Day 2 — WHERE / ORDER BY / TOP / OFFSET-FETCH
+   Database : Chinook (v1.4.5, SQL Server script)
+   Topics   : WHERE, AND / OR / NOT, BETWEEN, IN (literal list), LIKE, IS NULL / IS NOT NULL,
+              ORDER BY, TOP, TOP WITH TIES, OFFSET ... FETCH
+   Rules    : Day 2 only — no GROUP BY / aggregates, JOINs, or subqueries.
+              ORDER BY is mandatory with TOP and with OFFSET-FETCH; add a tie-breaker
+              column for deterministic order.
+   ============================================================
+   Schema reference
+   Customer (CustomerId, FirstName, LastName, Company, City, State, Country, Phone, Fax, Email)
+   Invoice  (InvoiceId, CustomerId, InvoiceDate, BillingCity, BillingState, BillingCountry, Total)
+   Track    (TrackId, Name, AlbumId, GenreId, Composer, Milliseconds, Bytes, UnitPrice)
+   ============================================================ */
+
+USE Chinook;
+GO
 
 -- ============================================================
 -- Section A — Filtering Basics [Easy]
@@ -24,15 +24,13 @@ Actuals  (Month, Department, Account, ActualAmount)   -- ActualAmount is NULLABL
 -- List invoices with Total greater than 10 (large purchases):
 -- InvoiceId, CustomerId, InvoiceDate, Total.
 -- My solution:
-USE Chinook;
-GO
-
 SELECT InvoiceId,
        CustomerId,
        InvoiceDate,
        Total
 FROM Invoice
 WHERE Total > 10;
+-- Expected: 64 rows
 
 -- Q02-02 (Requester: Risk Analyst)
 -- List invoices billed in the USA state of California (BillingState = 'CA'):
@@ -45,6 +43,7 @@ SELECT InvoiceId,
 FROM Invoice
 WHERE BillingState = 'CA'
       AND BillingCountry = 'USA';
+-- Expected: 21 rows
 
 -- Q02-03 (Requester: Settlement Ops)
 -- List all invoices in Q1 2024 (1 Jan to 31 Mar inclusive).
@@ -56,6 +55,7 @@ SELECT InvoiceId,
 FROM Invoice
 WHERE InvoiceDate >= '2024-01-01'
       AND InvoiceDate < '2024-04-01';
+-- Expected: 21 rows (invoice data spans 2021–2025, so 2024 is a full year)
 
 -- ============================================================
 -- Section B — Pattern & List Matching [Easy/Medium]
@@ -71,6 +71,7 @@ SELECT CustomerId,
        Email
 FROM Customer
 WHERE Email LIKE '%@gmail.com';
+-- Expected: 8 rows
 
 -- Q02-05 (Requester: Head of Partnerships)
 -- List customers from Brazil, Portugal, Argentina or Chile:
@@ -82,6 +83,7 @@ SELECT CustomerId,
 FROM Customer
 WHERE Country IN ('Brazil', 'Portugal', 'Argentina', 'Chile')
 ORDER BY Country, LastName, CustomerId;
+-- Expected: 9 rows
 
 -- ============================================================
 -- Section C — Sorting & TOP [Medium]
@@ -97,7 +99,8 @@ SELECT TOP 10
        InvoiceDate,
        Total
 FROM Invoice
-ORDER BY Total DESC, InvoiceDate DESC;
+ORDER BY Total DESC, InvoiceDate DESC, InvoiceId;
+-- Expected: 10 rows
 
 -- Q02-07 (Requester: Catalog Manager)
 -- Show the 5 longest tracks: Name and duration in minutes
@@ -108,6 +111,7 @@ SELECT TOP 5
        CAST(ROUND(Milliseconds / 60000.0, 2) AS DECIMAL(12, 2)) AS DurationMin
 FROM Track
 ORDER BY Milliseconds DESC, TrackId;
+-- Expected: 5 rows
 
 -- Q02-08 (Requester: Fraud Analyst)
 -- (a) Return TOP 3 invoices by Total.
@@ -119,13 +123,17 @@ SELECT TOP 3
        Total
 FROM Invoice
 ORDER BY Total DESC, InvoiceId;
+-- Expected: 3 rows
 
 -- My solution (b):
+-- Note: no tie-breaker here on purpose — WITH TIES depends on ORDER BY Total
+-- alone; adding InvoiceId would remove the ties.
 SELECT TOP 3 WITH TIES
        InvoiceId,
        Total
 FROM Invoice
 ORDER BY Total DESC;
+-- Expected: 4 rows
 
 -- Comparison:
 -- (b) returns 4 rows because two invoices share the third-highest Total,
@@ -137,6 +145,7 @@ SELECT InvoiceId,
        Total
 FROM Invoice
 WHERE Total = 21.86;
+-- Expected: 2 rows
 
 -- ============================================================
 -- Section D — Pagination [Medium/Hard]
@@ -191,6 +200,7 @@ SELECT InvoiceId,
 FROM Invoice
 WHERE BillingCountry IN ('USA', 'Canada')
       AND Total > 10;
+-- Expected: 23 rows
 
 -- Alternative using OR with parentheses:
 -- WHERE (BillingCountry = 'USA' OR BillingCountry = 'Canada')
@@ -207,6 +217,7 @@ SELECT CustomerId,
 FROM Customer
 WHERE Fax IS NULL
       AND State IS NOT NULL;
+-- Expected: 19 rows
 
 -- ============================================================
 -- Section F — Debugging & Interview Questions [Hard]
@@ -224,7 +235,8 @@ SELECT TOP 5
        Name,
        Milliseconds
 FROM Track
-ORDER BY Milliseconds DESC;
+ORDER BY Milliseconds DESC, TrackId;
+-- Expected: 5 rows
 
 -- Q02-14 (Requester: Data Quality Lead)
 -- A colleague wrote:
@@ -237,10 +249,12 @@ ORDER BY Milliseconds DESC;
 SELECT CustomerId
 FROM Customer
 WHERE Company IS NULL;
+-- Expected: 49 rows
 
 SELECT CustomerId
 FROM Customer
 WHERE Company IS NOT NULL;
+-- Expected: 10 rows
 
 -- Q02-15 (Requester: Hiring Manager — Interview)
 -- Why does OFFSET ... FETCH require ORDER BY in T-SQL, and what is the
