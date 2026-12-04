@@ -18,9 +18,11 @@ A progression of T-SQL tickets on a synthetic fintech database. Each ticket is w
 
 ## Setup
 
-1. Open and run `FinPractice.sql` in SSMS. It drops and recreates only the `FinPractice` database, so other databases are not affected.
-2. Verify that the row counts printed at the end match the table above.
-3. Run `USE FinPractice;` and open a day file to start querying.o.
+1. Run the FinPractice setup script in SSMS. It drops and recreates only the `FinPractice` database, so other databases are not affected.
+2. Check that the row counts printed at the end match the table above.
+3. Run `USE FinPractice;` and open a day file.
+
+The setup script is not stored in this repo.
 
 ## Progress
 
@@ -31,7 +33,8 @@ A progression of T-SQL tickets on a synthetic fintech database. Each ticket is w
 | 03 | Aggregation: GROUP BY, HAVING | [`day03_aggregation.sql`](day03_aggregation.sql) | 15 | Done |
 | 04 | Data types and NULL handling: COALESCE, ISNULL, CAST | [`day04_nulls_data_types.sql`](day04_nulls_data_types.sql) | 15 | Done |
 | 05 | INNER JOIN with aggregation | [`day05_inner_joins.sql`](day05_inner_joins.sql) | 15 | Done |
-| 06+ | Outer joins, subqueries, CTEs, window functions | Planned | | Planned |
+| 06 | OUTER JOINs, anti-joins, multi-table joins | [`day06_outer_joins.sql`](day06_outer_joins.sql) | 15 | Done |
+| 07+ | Subqueries, CTEs, window functions | Planned | | Planned |
 
 From Day 2 onward, five tickets in each day are review tickets: modified versions of earlier questions (a different table, column or condition).
 
