@@ -22,7 +22,7 @@ Each question is written as a request from a stakeholder (Finance, Risk, Complia
 |-----|-------|------|--------|
 | 01 | Basic SELECT, aliases, DISTINCT, computed columns, string building | [`day01_basic_select.sql`](day01_basic_select.sql) | Done |
 | 02 | WHERE, ORDER BY, TOP, OFFSET-FETCH | [`day02_filtering_sorting.sql`](day02_filtering_sorting.sql) | Done|
-| 03 | Aggregates, GROUP BY, HAVING | `day03_aggregation.sql` | Planned |
+| 03 | Aggregates, GROUP BY, HAVING | [`day03_aggregation.sql`](day03_aggregation.sql) | Done|
 | 04 | Data types, NULL, CAST / TRY_CAST | `day04_nulls_data_types.sql` | Planned |
 | 05 | INNER JOIN | `day05_inner_joins.sql` | Planned |
 | 06 | LEFT / RIGHT / FULL JOIN, orphan detection | `day06_outer_joins.sql` | Planned |
