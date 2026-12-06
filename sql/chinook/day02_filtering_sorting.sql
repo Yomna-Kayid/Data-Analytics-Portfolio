@@ -161,6 +161,7 @@ SELECT CustomerId,
 FROM Customer
 ORDER BY LastName ASC, CustomerId
 OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;
+-- Expected: 10 rows
 
 -- Q02-10 (Requester: Dashboard Owner)
 -- Return page 2 of invoices (page size 20), newest first, with InvoiceId
@@ -175,6 +176,7 @@ SELECT InvoiceId,
 FROM Invoice
 ORDER BY InvoiceDate DESC, InvoiceId
 OFFSET 20 ROWS FETCH NEXT 20 ROWS ONLY;
+-- Expected: 20 rows
 
 -- The tie-breaker guarantees a consistent order for rows that share the same
 -- InvoiceDate, which prevents rows from being duplicated or skipped between pages.
