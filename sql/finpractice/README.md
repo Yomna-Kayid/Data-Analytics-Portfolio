@@ -34,7 +34,8 @@ The setup script is not stored in this repo.
 | 04 | Data types and NULL handling: COALESCE, ISNULL, CAST | [`day04_nulls_data_types.sql`](day04_nulls_data_types.sql) | 15 | Done |
 | 05 | INNER JOIN with aggregation | [`day05_inner_joins.sql`](day05_inner_joins.sql) | 15 | Done |
 | 06 | OUTER JOINs, anti-joins, multi-table joins | [`day06_outer_joins.sql`](day06_outer_joins.sql) | 15 | Done |
-| 07+ | Subqueries, CTEs, window functions | Planned | | Planned |
+| 07 | Week 1 review: mixed tickets from days 1-6 | [`day07_week1_review.sql`](day07_week1_review.sql) | 15 | Done |
+| 08+ | Subqueries, CTEs, window functions | Planned | | Planned |
 
 From Day 2 onward, five tickets in each day are review tickets: modified versions of earlier questions (a different table, column or condition).
 
