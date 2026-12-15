@@ -6,7 +6,7 @@ T-SQL (SQL Server) practice, written the way a BI Developer would answer a stake
 
 | Folder | Dataset | Focus | Status |
 |--------|---------|-------|--------|
-| [`chinook/`](chinook/) | Chinook sample database, framed as a payments platform | Core T-SQL, from basic SELECT to window functions | Days 1-3 done, Day 4 in progress |
+| [`chinook/`](chinook/) | Chinook sample database, framed as a payments platform | Core T-SQL, from basic SELECT to window functions | Days 1-4 done |
 | [`finpractice/`](finpractice/) | FinPractice: a synthetic fintech database (customers, accounts, transactions, loans, merchants, branches) | Fintech-style tickets: filtering, aggregation, NULL handling, joins (later: CTEs, window functions) | Days 1-7 done |
 
 ## Conventions
