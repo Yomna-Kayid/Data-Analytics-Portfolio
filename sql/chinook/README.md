@@ -27,7 +27,7 @@ The script is not stored in this repo. Get it from the official Chinook database
 | 02 | WHERE, ORDER BY, TOP, OFFSET-FETCH | [`day02_filtering_sorting.sql`](day02_filtering_sorting.sql) | Done |
 | 03 | Aggregates, GROUP BY, HAVING | [`day03_aggregation.sql`](day03_aggregation.sql) | Done |
 | 04 | Data types, NULL, CAST / TRY_CAST | [`day04_nulls_data_types.sql`](day04_nulls_data_types.sql) | Done |
-| 05 | INNER JOIN | `day05_inner_joins.sql` | Planned |
+| 05 | INNER JOIN | [`day05_inner_joins.sql`](day05_inner_joins.sql) | Done |
 | 06 | LEFT / RIGHT / FULL JOIN, orphan detection | `day06_outer_joins.sql` | Planned |
 | 07 | Review of days 1-6 | `day07_review.sql` | Planned |
 | 08 | Subqueries | `day08_subqueries.sql` | Planned |
