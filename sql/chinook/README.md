@@ -28,7 +28,7 @@ The script is not stored in this repo. Get it from the official Chinook database
 | 03 | Aggregates, GROUP BY, HAVING | [`day03_aggregation.sql`](day03_aggregation.sql) | Done |
 | 04 | Data types, NULL, CAST / TRY_CAST | [`day04_nulls_data_types.sql`](day04_nulls_data_types.sql) | Done |
 | 05 | INNER JOIN | [`day05_inner_joins.sql`](day05_inner_joins.sql) | Done |
-| 06 | LEFT / RIGHT / FULL JOIN, orphan detection | `day06_outer_joins.sql` | Planned |
+| 06 | LEFT / RIGHT / FULL JOIN, orphan detection | [`day06_outer_joins.sql`](day06_outer_joins.sql) | Done |
 | 07 | Review of days 1-6 | `day07_review.sql` | Planned |
 | 08 | Subqueries | `day08_subqueries.sql` | Planned |
 | 09 | CTEs | `day09_ctes.sql` | Planned |
