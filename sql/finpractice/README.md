@@ -18,11 +18,11 @@ A progression of T-SQL tickets on a synthetic fintech database. Each ticket is w
 
 ## Setup
 
-1. Run the FinPractice setup script in SSMS. It drops and recreates only the `FinPractice` database, so other databases are not affected.
+1. Run [`setup/finpractice_setup.sql`](setup/finpractice_setup.sql) in SSMS. It drops and recreates only the `FinPractice` database, so other databases are not affected.
 2. Check that the row counts printed at the end match the table above.
 3. Run `USE FinPractice;` and open a day file.
 
-The setup script is not stored in this repo.
+The data is synthetic (randomly generated for practice). Running the script again resets the database to its original state, which is what the expected results in this folder are based on.
 
 ## Progress
 
