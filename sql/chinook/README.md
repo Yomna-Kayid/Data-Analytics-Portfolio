@@ -14,10 +14,12 @@ Each question is written as a request from a stakeholder (Finance, Risk, Complia
 ## Setup
 
 1. Install SQL Server and SSMS.
-2. Run the Chinook SQL Server script (`chinook_sql_server.sql`). It creates a database named `Chinook`.
+2. Run [`setup/chinook_sql_server.sql`](setup/chinook_sql_server.sql) in SSMS. It creates a database named `Chinook`.
 3. Open a query window and run `USE Chinook;`.
 
-The script is not stored in this repo. Get it from the official Chinook database project.
+## Source and Version
+
+The database is based on the public Chinook sample database (see the original project for its license and attribution). **This copy is modified: invoice dates are shifted to 2021-2025.** The expected results in this folder (for example the number of invoices in a given year) apply to this version only, so use the script in `setup/` and not the original.
 
 ## Progress
 
