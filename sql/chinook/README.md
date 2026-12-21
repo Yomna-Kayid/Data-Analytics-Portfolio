@@ -29,7 +29,7 @@ The script is not stored in this repo. Get it from the official Chinook database
 | 04 | Data types, NULL, CAST / TRY_CAST | [`day04_nulls_data_types.sql`](day04_nulls_data_types.sql) | Done |
 | 05 | INNER JOIN | [`day05_inner_joins.sql`](day05_inner_joins.sql) | Done |
 | 06 | LEFT / RIGHT / FULL JOIN, orphan detection | [`day06_outer_joins.sql`](day06_outer_joins.sql) | Done |
-| 07 | Review of days 1-6 | `day07_review.sql` | Planned |
+| 07 | Review of days 1-6 | [`day07_review.sql`](day07_review.sql) | Done |
 | 08 | Subqueries | `day08_subqueries.sql` | Planned |
 | 09 | CTEs | `day09_ctes.sql` | Planned |
 | 10-11 | Window functions (ranking, LAG / LEAD, month-over-month) | `day10_window_ranking.sql`, `day11_window_lag_lead.sql` | Planned |
