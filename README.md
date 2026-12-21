@@ -1,9 +1,11 @@
 # Data Analytics Portfolio
 
-**Yomna** | Aspiring BI Developer / Data Analyst | Interested in fintech and payments data
+**[Your Name]** | Aspiring BI Developer / Data Analyst | Interested in fintech and payments data
 
 I am building hands-on skills in SQL Server, Excel and Power BI through a structured 90-day roadmap.
 This repository is my working portfolio. Each folder holds real, documented work, and the commit history shows how it develops over time.
+
+> **Status:** In progress. Last updated: [December 2026]
 
 ---
 
@@ -24,7 +26,8 @@ This repository is my working portfolio. Each folder holds real, documented work
 |-------|-------|----------|
 | T-SQL: SELECT, aliases, DISTINCT, computed columns | Practiced | [`sql/chinook/`](sql/chinook/) |
 | T-SQL: NULL handling, data types (CAST / CONCAT) | Practiced | [`sql/chinook/`](sql/chinook/) |
-| T-SQL: joins, aggregation, CTEs, window functions | Learning | Coming next |
+| T-SQL: filtering, aggregation, joins (inner, outer, anti-joins) | Practiced | [`sql/chinook/`](sql/chinook/), [`sql/finpractice/`](sql/finpractice/) |
+| T-SQL: subqueries, CTEs, window functions | Planned | Coming next |
 | Excel: lookups, structured tables, reporting | Learning | Planned |
 | Power BI and DAX | Planned | Planned |
 | Data modeling (star schema) | Planned | Planned |
@@ -53,8 +56,9 @@ Planned: an end-to-end report built from the SQL layer, from a cleaned data set 
 
 | Week | Focus | Status |
 |------|-------|--------|
-| 1 | SQL basics: SELECT, filtering, aggregates | In progress |
-| 2+ | Joins, CTEs, window functions, Excel, Power BI | Planned |
+| 1 | SQL fundamentals: SELECT, filtering, aggregation, NULLs, joins (Days 1-7) | Done |
+| 2 | Subqueries, CTEs, window functions, Excel start | Planned |
+| 3+ | Power BI, DAX, data modeling | Planned |
 
 Detailed notes are in [`notes/weekly-review.md`](notes/weekly-review.md).
 
@@ -70,8 +74,8 @@ Detailed notes are in [`notes/weekly-review.md`](notes/weekly-review.md).
 ```
 data-analytics-portfolio/
 ├── sql/
-│   ├── chinook/          # payments-style practice on the Chinook database
-│   └── finpractice/      # finance-style SQL practice
+│   ├── chinook/          # payments-style practice on the Chinook database (+ setup/)
+│   └── finpractice/      # fintech-style SQL practice on a synthetic database (+ setup/)
 ├── excel/
 │   └── notes/
 ├── powerbi/
@@ -82,6 +86,6 @@ data-analytics-portfolio/
 
 ## Contact
 
-- Email: [yomnakayid775@gmail.com]
-- LinkedIn: [www.linkedin.com/in/yomna-kayid-746a783ba]
-- Location: [Eygpt] | Open to: [remote]
+- Email: [your.email@example.com]
+- LinkedIn: [linkedin.com/in/your-profile]
+- Location: [City, Country] | Open to: [remote / on-site / hybrid]
