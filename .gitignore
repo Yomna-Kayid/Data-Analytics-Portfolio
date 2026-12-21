@@ -1,0 +1,48 @@
+# ---- Excel / Office temporary files ----
+~$*
+.~lock.*
+*.tmp
+
+# ---- SQL Server backups and database files (never commit data files) ----
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.trn
+
+# ---- SSMS / Azure Data Studio / VS Code local files ----
+*.ssmssln
+*.suo
+*.user
+.ssms/
+.azuredatastudio/
+.vscode/
+.idea/
+
+# ---- Power BI local cache and temp files ----
+*.pbix.bak
+.pbi/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# ---- Python / dbt (planned) ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+target/
+dbt_packages/
+logs/
+
+# ---- Local secrets and credentials ----
+*.pem
+*.key
+secrets.*
+credentials.*
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+desktop.ini
